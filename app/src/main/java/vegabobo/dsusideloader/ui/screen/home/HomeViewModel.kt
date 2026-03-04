@@ -462,7 +462,6 @@ class HomeViewModel @Inject constructor(
             supportedFiles.add("zip")
         }
         val isFileSupported = supportedFiles.contains(extension)
-        Log.d(tag, "isFileSupported: $isFileSupported, extension: $extension, filename: $filename")
 
         if (!isFileSupported) {
             viewModelScope.launch {
