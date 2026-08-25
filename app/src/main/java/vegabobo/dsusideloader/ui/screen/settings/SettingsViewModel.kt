@@ -42,10 +42,25 @@ class SettingsViewModel @Inject constructor(
         if (session.isRoot()) {
             _uiState.update { it.copy(isRoot = true) }
         }
+
+        viewModelScope.launch {
+            val mode = readStringPref(AppPrefs.THEME_MODE)
+            _uiState.update {
+                it.copy(themeMode = mode.ifEmpty { vegabobo.dsusideloader.preferences.ThemeMode.SYSTEM })
+            }
+        }
     }
 
     init {
         reloadPreferences()
+    }
+
+    fun setThemeMode(mode: String) {
+        viewModelScope.launch {
+            updateStringPref(AppPrefs.THEME_MODE, mode) {
+                _uiState.update { it.copy(themeMode = mode) }
+            }
+        }
     }
 
     fun togglePreference(preference: String, value: Boolean) {

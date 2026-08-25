@@ -17,8 +17,10 @@ fun TopBar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
     barTitle: String,
     icon: ImageVector? = null,
+    secondaryIcon: ImageVector? = null,
     iconContentDescription: String? = "icon",
     onClickIcon: () -> Unit = {},
+    onClickSecondaryIcon: () -> Unit = {},
     onClickBackButton: (() -> Unit)? = null,
 ) {
     LargeTopAppBar(
@@ -34,6 +36,14 @@ fun TopBar(
             }
         },
         actions = {
+            if (secondaryIcon != null) {
+                IconButton(onClickSecondaryIcon) {
+                    Icon(
+                        imageVector = secondaryIcon,
+                        contentDescription = iconContentDescription,
+                    )
+                }
+            }
             if (icon != null) {
                 IconButton(onClickIcon) {
                     Icon(

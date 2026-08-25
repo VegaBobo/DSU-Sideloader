@@ -28,6 +28,7 @@ object AboutLinks {
     const val REPOSITORY_URL = "https://github.com/VegaBobo/DSU-Sideloader"
     const val WSTXDA_GITHUB = "https://github.com/WSTxda"
     const val VEGABOBO_GITHUB = "https://github.com/VegaBobo"
+    const val ZEDISSP_GITHUB = "https://github.com/zedisspp"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -115,6 +116,11 @@ fun AboutScreen(
                 title = "WSTxda",
                 description = stringResource(id = R.string.role_design_icon),
                 onClick = { uriHandler.openUri(AboutLinks.WSTXDA_GITHUB) },
+            )
+            PreferenceItem(
+                title = "ZedissP",
+                description = stringResource(id = R.string.role_md3_redesign),
+                onClick = { uriHandler.openUri(AboutLinks.ZEDISSP_GITHUB) },
             )
             val translators = stringResource(id = R.string.translators_list)
             if (translators.isNotEmpty() && translators != "translators_list") {

@@ -383,6 +383,8 @@ class HomeViewModel @Inject constructor(
 
     fun showDiscardSheet() = updateSheetState(SheetDisplayState.DISCARD_DSU)
 
+    fun showDsuInfo() = updateSheetState(SheetDisplayState.DSU_INFO)
+
     //
     // Userdata card
     //

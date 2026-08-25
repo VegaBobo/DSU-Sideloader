@@ -28,7 +28,7 @@ fun CardBox(
     addPadding: Boolean = true,
     cardColor: Color = MaterialTheme.colorScheme.inverseOnSurface,
     onCheckedChange: ((Boolean) -> Unit) = {},
-    roundedCornerShape: RoundedCornerShape = RoundedCornerShape(10.dp),
+    roundedCornerShape: RoundedCornerShape = RoundedCornerShape(vegabobo.dsusideloader.ui.theme.CardCornerRadius),
     content: @Composable (ColumnScope) -> Unit,
 ) {
     Box(

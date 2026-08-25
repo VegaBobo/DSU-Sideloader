@@ -1,16 +1,28 @@
 package vegabobo.dsusideloader.ui.screen.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Contrast
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import vegabobo.dsusideloader.R
 import vegabobo.dsusideloader.preferences.AppPrefs
+import vegabobo.dsusideloader.preferences.ThemeMode
 import vegabobo.dsusideloader.ui.components.ApplicationScreen
 import vegabobo.dsusideloader.ui.components.DialogLikeBottomSheet
 import vegabobo.dsusideloader.ui.components.PreferenceItem
@@ -41,6 +53,28 @@ fun Settings(
             )
         },
     ) {
+        Title(title = stringResource(id = R.string.appearance))
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            data class ThemeOption(val mode: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+            val options = listOf(
+                ThemeOption(ThemeMode.SYSTEM, stringResource(id = R.string.theme_system), Icons.Outlined.Contrast),
+                ThemeOption(ThemeMode.LIGHT, stringResource(id = R.string.theme_light), Icons.Outlined.LightMode),
+                ThemeOption(ThemeMode.DARK, stringResource(id = R.string.theme_dark), Icons.Outlined.DarkMode),
+            )
+            options.forEach { option ->
+                FilterChip(
+                    selected = uiState.themeMode == option.mode,
+                    onClick = { settingsViewModel.setThemeMode(option.mode) },
+                    label = { Text(option.label) },
+                    leadingIcon = { Icon(option.icon, contentDescription = null, modifier = Modifier.padding(0.dp)) },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                )
+            }
+        }
+
         Title(title = stringResource(id = R.string.installation))
         PreferenceItem(
             title = stringResource(id = R.string.builtin_installer),

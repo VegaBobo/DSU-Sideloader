@@ -120,6 +120,10 @@
     <string name="keep_screen_on">Manter tela ligada</string>
     <string name="developer_options">Opções de desenvolvedor</string>
     <string name="other">Outros</string>
+    <string name="appearance">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
     <string name="operation_mode">Modo de operação</string>
     <string name="about">Sobre</string>
     <string name="about_description">Créditos, bibliotecas e mais…</string>
@@ -143,6 +147,7 @@
     <string name="libraries_description">Bibliotecas usadas neste app</string>
     <string name="role_developer">Desenvolvedor</string>
     <string name="role_design_icon">Referência de design, ícone do aplicativo</string>
+    <string name="role_md3_redesign">Redesign Material Design 3 Expressive</string>
     <string name="translators_title">Tradutores</string>
     <string name="translators_list" comment="Hello translator, since you have translated our app, feel free to put your name inside &quot;translators_list&quot;, it will be shown on about screen.&#10;If there is more than one translator, append names and separate each one by using a comma, like:&#10;Collaborator 1, Collaborator 2, Collaborator 3">Hitalo, Dan</string>
     <string name="contributors_title">Colaboradores</string>

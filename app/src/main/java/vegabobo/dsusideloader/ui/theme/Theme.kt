@@ -63,6 +63,7 @@ fun DSUHelperTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = ExpressiveShapes,
         content = content,
     )
 }

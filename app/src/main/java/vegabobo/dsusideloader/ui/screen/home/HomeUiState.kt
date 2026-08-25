@@ -43,6 +43,7 @@ enum class SheetDisplayState {
     CANCEL_INSTALLATION,
     DISCARD_DSU,
     VIEW_LOGS,
+    DSU_INFO,
 }
 
 data class HomeUiState(

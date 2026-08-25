@@ -5,20 +5,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlin.system.exitProcess
 import kotlinx.coroutines.flow.collectLatest
 import vegabobo.dsusideloader.R
-import vegabobo.dsusideloader.ui.cards.DsuInfoCard
 import vegabobo.dsusideloader.ui.cards.ImageSizeCard
 import vegabobo.dsusideloader.ui.cards.UserdataCard
 import vegabobo.dsusideloader.ui.cards.installation.InstallationCard
@@ -34,6 +33,7 @@ import vegabobo.dsusideloader.ui.screen.Destinations
 import vegabobo.dsusideloader.ui.sdialogs.CancelSheet
 import vegabobo.dsusideloader.ui.sdialogs.ConfirmInstallationSheet
 import vegabobo.dsusideloader.ui.sdialogs.DiscardDSUSheet
+import vegabobo.dsusideloader.ui.sdialogs.DsuInfoSheet
 import vegabobo.dsusideloader.ui.sdialogs.ImageSizeWarningSheet
 import vegabobo.dsusideloader.ui.sdialogs.ViewLogsBottomSheet
 import vegabobo.dsusideloader.ui.util.KeepScreenOn
@@ -51,7 +51,6 @@ fun Home(
     homeViewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
-    val uriHandler = LocalUriHandler.current
 
     if (uiState.shouldKeepScreenOn) {
         KeepScreenOn()
@@ -71,8 +70,10 @@ fun Home(
             TopBar(
                 barTitle = stringResource(id = R.string.app_name),
                 icon = Icons.Outlined.Settings,
+                secondaryIcon = Icons.Outlined.HelpOutline,
                 scrollBehavior = it,
                 onClickIcon = { navigate(Destinations.Preferences) },
+                onClickSecondaryIcon = { homeViewModel.showDsuInfo() },
             )
         },
         content = {
@@ -137,10 +138,6 @@ fun Home(
                     onCheckedChange = { homeViewModel.onCheckImageSizeCard() },
                     onValueChange = { homeViewModel.updateImageSize(it) },
                 )
-                DsuInfoCard(
-                    onClickViewDocs = { uriHandler.openUri(HomeLinks.DSU_DOCS) },
-                    onClickLearnMore = { uriHandler.openUri(HomeLinks.DSU_LEARN_MORE) },
-                )
             }
         },
     )
@@ -172,6 +169,9 @@ fun Home(
                 onClickConfirm = { homeViewModel.onClickDiscardGsi() },
                 onClickCancel = { homeViewModel.dismissSheet() },
             )
+
+        SheetDisplayState.DSU_INFO ->
+            DsuInfoSheet(onDismiss = { homeViewModel.dismissSheet() })
 
         SheetDisplayState.VIEW_LOGS ->
             ViewLogsBottomSheet(

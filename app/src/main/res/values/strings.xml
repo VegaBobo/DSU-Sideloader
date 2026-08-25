@@ -161,6 +161,10 @@
     <string name="developer_options">Developer options</string>
 
     <string name="other">Other</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 
     <string name="operation_mode">Operation mode</string>
 
@@ -194,6 +198,7 @@
 
     <string name="role_developer">Developer</string>
     <string name="role_design_icon">Design reference, app icon</string>
+    <string name="role_md3_redesign">Material Design 3 Expressive redesign</string>
 
     <string name="translators_title">Translators</string>
 
