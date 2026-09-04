@@ -23,16 +23,16 @@ jobs:
         distribution: 'temurin'
 
     - name: Set up Gradle
-      uses: gradle/actions/setup-gradle@v5
+      uses: gradle/actions/setup-gradle@v6
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
     - name: Check formatting and run tests
-      run: ./gradlew lintKotlin test
+      run: ./gradlew lintKotlin test --no-daemon
 
     - name: Build mini debug
-      run: ./gradlew assembleMiniDebug
+      run: ./gradlew assembleMiniDebug --no-daemon
 
     - name: Archive artifacts
       uses: actions/upload-artifact@v7

@@ -4,10 +4,19 @@ pluginManagement {
         google()
         mavenCentral()
     }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.android.legacy-kapt") {
+                useModule(
+                    "com.android.legacy-kapt:com.android.legacy-kapt.gradle.plugin:${requested.version}"
+                )
+            }
+        }
+    }
 }
 
 plugins {
-    id("de.fayard.refreshVersions") version "0.51.0"
+    id("de.fayard.refreshVersions") version "0.60.6"
 }
 
 dependencyResolutionManagement {
