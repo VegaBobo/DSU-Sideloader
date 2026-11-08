@@ -24,6 +24,7 @@
     <string name="file_unsupported">不支持的文件</string>
     <string name="clear">清理</string>
     <string name="install">安装</string>
+    <string name="update">更新</string>
     <!-- Installation dialog -->
     <string name="proceed_installation">是否继续安装？</string>
     <string name="proceed_installation_description">安装时将使用以下参数:</string>
@@ -87,6 +88,12 @@
     <string name="userdata_size">DSU 用户空间大小</string>
     <string name="userdata_size_info">单位：GB</string>
     <string name="allowed_userdata_allocation">可分配用户空间大小: %1$s GB</string>
+    <string name="preserve_userdata">保留用户数据</string>
+    <string name="preserve_userdata_desc">更新 DSU 时保留现有用户数据</string>
+    <string name="preserve_userdata_unavailable">仅在 Root 且启用内置安装器时可用</string>
+    <string name="userdata_preservation">用户数据分区</string>
+    <string name="userdata_preserved">保留现有用户数据</string>
+    <string name="userdata_not_preserved">将分配新的用户数据分区</string>
     <!-- Image size card -->
     <string name="image_size">DSU 镜像大小</string>
     <string name="image_size_info">单位：Bytes</string>

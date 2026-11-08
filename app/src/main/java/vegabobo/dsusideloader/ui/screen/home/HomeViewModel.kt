@@ -48,7 +48,13 @@ class HomeViewModel @Inject constructor(
 
     private val tag = this.javaClass.simpleName
 
-    private val _uiState = MutableStateFlow(HomeUiState())
+    private val _uiState = MutableStateFlow(
+        HomeUiState(
+            userDataCard = UserDataCardState(
+                preserveSelected = session.preferences.preserveUserdata,
+            ),
+        ),
+    )
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     var checkDynamicPartitions = true
@@ -87,8 +93,16 @@ class HomeViewModel @Inject constructor(
 
     fun resetInstallationCard() =
         _uiState.update {
+            // If DSU is installed, restore the DSU_ALREADY_INSTALLED state
+            // instead of resetting to NOT_INSTALLING
+            val installationStep = if (it.isDsuInstalled) {
+                InstallationStep.DSU_ALREADY_INSTALLED
+            } else {
+                InstallationStep.NOT_INSTALLING
+            }
+            
             it.copy(
-                installationCard = InstallationCardState(),
+                installationCard = InstallationCardState(installationStep = installationStep),
                 sheetDisplay = SheetDisplayState.NONE,
             )
         }
@@ -100,6 +114,23 @@ class HomeViewModel @Inject constructor(
     //
 
     init {
+        viewModelScope.launch {
+            val canPreserveUserdata =
+                session.isRoot() && readBoolPref(AppPrefs.USE_BUILTIN_INSTALLER)
+            if (!canPreserveUserdata) {
+                session.preferences.preserveUserdata = false
+            }
+            _uiState.update {
+                it.copy(
+                    canPreserveUserdata = canPreserveUserdata,
+                    userDataCard = it.userDataCard.copy(
+                        preserveSelected =
+                        canPreserveUserdata && session.preferences.preserveUserdata,
+                    ),
+                )
+            }
+        }
+
         // Check if a DSU is already installed
         // Root-only because MANAGE_DYNAMIC_SYSTEM is required
         if (session.isRoot()) {
@@ -109,6 +140,12 @@ class HomeViewModel @Inject constructor(
                     return@run
                 }
                 if (isInstalled) {
+                    // Track DSU installation status and show update UI
+                    _uiState.update { 
+                        it.copy(
+                            isDsuInstalled = true,
+                        ) 
+                    }
                     updateInstallationCard { it.copy(installationStep = InstallationStep.DSU_ALREADY_INSTALLED) }
                     return@run
                 }
@@ -264,6 +301,7 @@ class HomeViewModel @Inject constructor(
             onCreatePartition = this::onCreatePartition,
             onInstallationStepUpdate = this::onStepUpdate,
             onInstallationSuccess = this::onRootInstallationSuccess,
+            preserveUserdata = session.preferences.preserveUserdata,
         ).invoke()
     }
 
@@ -344,6 +382,8 @@ class HomeViewModel @Inject constructor(
 
     fun onClickDiscardGsiAndStartInstallation() {
         updateInstallationCard { it.copy(installationStep = InstallationStep.PROCESSING) }
+        session.preferences.preserveUserdata = false
+        updateUserdataCard { it.copy(preserveSelected = false) }
         PrivilegedProvider.run {
             remove()
             forceStopPackage("com.android.dynsystem")
@@ -357,7 +397,18 @@ class HomeViewModel @Inject constructor(
             remove()
             forceStopPackage("com.android.dynsystem")
             dismissSheet()
-            resetInstallationCard()
+            session.preferences.preserveUserdata = false
+            // Reset UI state after discarding DSU
+            _uiState.update { 
+                it.copy(
+                    installationCard = InstallationCardState(),
+                    sheetDisplay = SheetDisplayState.NONE,
+                    isDsuInstalled = false,
+                    userDataCard = it.userDataCard.copy(
+                        preserveSelected = false,
+                    ),
+                ) 
+            }
         }
     }
 
@@ -389,6 +440,14 @@ class HomeViewModel @Inject constructor(
 
     fun onCheckUserdataCard() =
         updateUserdataCard { it.copy(isSelected = !it.isSelected, text = "") }
+
+    fun onCheckPreserveUserdata(checked: Boolean) {
+        if (!uiState.value.canPreserveUserdata) {
+            return
+        }
+        updateUserdataCard { it.copy(preserveSelected = checked) }
+        session.preferences.preserveUserdata = checked
+    }
 
     fun updateUserdataSize(input: String) {
         val selectedSize = FilenameUtils.getDigits(input)

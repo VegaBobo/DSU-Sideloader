@@ -49,9 +49,11 @@ class DSUInstaller(
     private val onCreatePartition: (partition: String) -> Unit,
     private val onInstallationStepUpdate: (step: InstallationStep) -> Unit,
     private val onInstallationSuccess: () -> Unit,
+    private val preserveUserdata: Boolean = true,
 ) : () -> Unit, DynamicSystemImpl() {
 
     private val tag = this.javaClass.simpleName
+    private var preservingInstalledDsu = false
 
     object Constants {
         const val DEFAULT_SLOT = "dsu"
@@ -223,13 +225,23 @@ class DSUInstaller(
             onInstallationError(InstallationStep.ERROR_ALREADY_RUNNING_DYN_OS, "")
             return
         }
-        if (isInstalled) {
+        
+        preservingInstalledDsu = isInstalled && preserveUserdata
+
+        // When preserving userdata, we allow updating an installed DSU
+        if (isInstalled && !preserveUserdata) {
             onInstallationError(InstallationStep.ERROR_REQUIRES_DISCARD_DSU, "")
             return
         }
+        
         forceStopDSU()
         startInstallation(Constants.DEFAULT_SLOT)
-        installWritablePartition("userdata", userdataSize)
+        
+        // Only create userdata partition when preserve is disabled OR DSU is not installed
+        if (!preserveUserdata || !isInstalled) {
+            installWritablePartition("userdata", userdataSize)
+        }
+        
         when (dsuInstallation.type) {
             Type.SINGLE_SYSTEM_IMAGE -> {
                 installImage(
@@ -254,11 +266,14 @@ class DSUInstaller(
 
             else -> {}
         }
-        if (!installationJob.isCancelled) {
-            finishInstallation()
-            Log.d(tag, "Installation finished successfully.")
-            onInstallationSuccess()
+        if (installationJob.isCancelled) {
+            cancelInstallation()
+            return
         }
+
+        finishInstallation()
+        Log.d(tag, "Installation finished successfully.")
+        onInstallationSuccess()
     }
 
     private fun installImages(images: List<ImagePartition>) {
@@ -267,7 +282,7 @@ class DSUInstaller(
                 installImage(image.partitionName, image.fileSize, image.uri)
             }
             if (installationJob.isCancelled) {
-                remove()
+                return
             }
         }
     }
@@ -278,7 +293,12 @@ class DSUInstaller(
             uncompressedSize,
             openInputStream(uri),
         )
-        if (installationJob.isCancelled) {
+    }
+
+    private fun cancelInstallation() {
+        if (preservingInstalledDsu) {
+            abort()
+        } else {
             remove()
         }
     }

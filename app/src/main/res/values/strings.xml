@@ -33,6 +33,7 @@
 
     <string name="clear">Clear</string>
     <string name="install">Install</string>
+    <string name="update">Update</string>
 
     <!-- Installation dialog -->
     <string name="proceed_installation">Proceed installation?</string>
@@ -114,6 +115,12 @@
     <string name="userdata_size">Userdata size</string>
     <string name="userdata_size_info">Size in gigabytes</string>
     <string name="allowed_userdata_allocation">Maximum available for allocation: %1$sGB</string>
+    <string name="preserve_userdata">Preserve userdata</string>
+    <string name="preserve_userdata_desc">Keep existing userdata when updating DSU</string>
+    <string name="preserve_userdata_unavailable">Only available with root and the built-in installer</string>
+    <string name="userdata_preservation">Userdata preservation</string>
+    <string name="userdata_preserved">Existing userdata will be preserved</string>
+    <string name="userdata_not_preserved">A new userdata partition will be allocated</string>
 
     <!-- Image size card -->
     <string name="image_size">Image size</string>

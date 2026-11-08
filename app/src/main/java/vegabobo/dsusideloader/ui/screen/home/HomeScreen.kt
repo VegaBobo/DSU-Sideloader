@@ -128,8 +128,11 @@ fun Home(
                 UserdataCard(
                     isEnabled = uiState.isInstalling(),
                     uiState = uiState.userDataCard,
+                    isDsuInstalled = uiState.isDsuInstalled,
+                    isPreserveEnabled = uiState.canPreserveUserdata,
                     onCheckedChange = { homeViewModel.onCheckUserdataCard() },
                     onValueChange = { homeViewModel.updateUserdataSize(it) },
+                    onPreserveCheckedChange = { homeViewModel.onCheckPreserveUserdata(it) },
                 )
                 ImageSizeCard(
                     isEnabled = uiState.isInstalling(),
@@ -149,7 +152,12 @@ fun Home(
         SheetDisplayState.CONFIRM_INSTALLATION ->
             ConfirmInstallationSheet(
                 filename = homeViewModel.obtainSelectedFilename(),
-                userdata = homeViewModel.session.userSelection.getUserDataSizeAsGB(),
+                userdata = if (homeViewModel.session.preferences.preserveUserdata) {
+                    null
+                } else {
+                    homeViewModel.session.userSelection.getUserDataSizeAsGB()
+                },
+                preserveUserdata = homeViewModel.session.preferences.preserveUserdata,
                 fileSize = homeViewModel.session.userSelection.userSelectedImageSize,
                 onClickConfirm = { homeViewModel.onConfirmInstallationSheet() },
                 onClickCancel = { homeViewModel.dismissSheet() },
