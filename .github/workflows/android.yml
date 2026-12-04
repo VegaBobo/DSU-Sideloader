@@ -24,6 +24,11 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-37 build-tools;35.0.0'
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
