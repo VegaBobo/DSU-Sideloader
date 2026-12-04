@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#FF1C1B20</color>
-    <color name="system_accent">#0288d1</color>
-    <color name="system_accent_darker">#01579b</color>
-    <color name="system_accent_soft">#9064b5f6</color>
-    <color name="system_accent_2">#0288d1</color>
-    <color name="netrual_color">#111111</color>
-    <color name="error">#FFC1666B</color>
+    <color name="background">#FF121318</color>
+    <color name="system_accent">#FFBBC3FF</color>
+    <color name="system_accent_darker">#FF9AA5FF</color>
+    <color name="system_accent_soft">#FF2D3260</color>
+    <color name="system_accent_2">#FF80D9C8</color>
+    <color name="netrual_color">#FF20232E</color>
+    <color name="error">#FFFFB4AB</color>
 </resources>

@@ -5,6 +5,10 @@ on:
     branches: [ "master" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -12,22 +16,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    - name: set up JDK 17
-      uses: actions/setup-java@v3
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: gradle
+      - uses: actions/checkout@v3
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-      
-    - name: Build with Gradle
-      run: ./gradlew assembleMiniDebug
-      
-    - name: Archive artifacts
-      uses: actions/upload-artifact@v3
-      with:
-        name: outputs-apk-minidebug
-        path: app/build/outputs/apk/miniDebug
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build debug APKs
+        run: ./gradlew assembleMiniDebug assembleDebug
+
+      - name: Archive mini debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs-apk-minidebug
+          path: app/build/outputs/apk/miniDebug
+
+      - name: Archive debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: outputs-apk-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -2,10 +2,10 @@ package vegabobo.dsusideloader.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Blue80 = Color(0xFFACC7FF)
-val BlueGrey80 = Color(0xFFBEC6DC)
-val Purplish80 = Color(0xFFDEBCDF)
+val Primary80 = Color(0xFFBBC3FF)
+val Secondary80 = Color(0xFF80D9C8)
+val Tertiary80 = Color(0xFFFFB95C)
 
-val Blue40 = Color(0xFF275CAF)
-val BlueGrey40 = Color(0xFF565E71)
-val Purplish40 = Color(0xFF715574)
+val Primary40 = Color(0xFF3548B2)
+val Secondary40 = Color(0xFF00695C)
+val Tertiary40 = Color(0xFF8A4F00)

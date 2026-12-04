@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">@android:color/system_neutral1_900</color>
-    <color name="system_accent">@android:color/system_accent1_500</color>
-    <color name="system_accent_darker">@android:color/system_accent1_700</color>
-    <color name="system_accent_soft">@android:color/system_accent1_600</color>
-    <color name="system_accent_2">@android:color/system_accent2_500</color>
-    <color name="netrual_color">@android:color/system_neutral2_900</color>
+    <color name="background">#FF121318</color>
+    <color name="system_accent">#FFBBC3FF</color>
+    <color name="system_accent_darker">#FF9AA5FF</color>
+    <color name="system_accent_soft">#FF2D3260</color>
+    <color name="system_accent_2">#FF80D9C8</color>
+    <color name="netrual_color">#FF20232E</color>
+    <color name="error">#FFFFB4AB</color>
 </resources>

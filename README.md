@@ -12,6 +12,12 @@ A simple app made to help users easily install GSIs via DSU's Android feature.
 - Device with Dynamic Partitions
 - A GSI you want to use!
 
+## Android version compatibility
+
+The app is configured to compile against Android 17 (API 37) while keeping `targetSdk` at API 33. This enables Android 17 SDK compatibility work without opting into Android 17 target-specific behavior changes. Runtime behavior still needs validation on Android 17 devices before release, especially because DSU and privileged-service behavior varies by device and ROM.
+
+Android 18 support is not implemented or claimed. Android 17 platform guidance warns that Android 18 will stop granting URI permissions implicitly for some share and camera intents. This app currently does not use those intents; any future flow that shares a content URI should grant the required URI permissions explicitly.
+
 Community GSIs: https://github.com/phhusson/treble_experimentations/wiki/Generic-System-Image-%28GSI%29-list
 
 Google GSIs: https://developer.android.com/topic/generic-system-image/releases
