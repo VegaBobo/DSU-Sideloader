@@ -16,7 +16,7 @@ Community GSIs: https://github.com/phhusson/treble_experimentations/wiki/Generic
 
 Google GSIs: https://developer.android.com/topic/generic-system-image/releases
 
-**Remember to use GSIs compatible with your architeture, vndk implementation..*
+**Remember to use GSIs compatible with your architecture, vndk implementation..*
 
 ## Downloads
 
@@ -37,7 +37,7 @@ For testing builds, you can check artifacts at [Actions](https://github.com/Vega
    **like changing userdata size for dynamic system*  
    **changing gsi file size is not recommended (let app do it automatically)*
 5. Tap on "Install"
-6. Wait until finishes! (it may take a some time)
+6. Wait until finishes! (it may take some time)
 7. Once it finishes, next step may vary:
 	- If built-in installer is enabled, no extra step is required.
 	- When built-in installer is disabled, on rooted/system/shizuku operation mode, DSU screen will appear, prompting you to confirm installation, after that, check your notifications, DSU should start installing GSI.
@@ -58,11 +58,11 @@ DSU Sideloader support multiple operation modes, they will define how our app wi
 - Support tracking installation progress ¹ ² ³
 - Support installation diagnostics (if a common error is detected, it may give you useful information) ¹ ³
 3. Root: When running app with root permissions (Obtained when user grant root permission)
-- All features avaiable in Shizuku, however, does not require any special permissions
-- DynamicSystem API features (check if DSU is installed, reboot to DSU, discard..., everthing directly from app)
+- All features available in Shizuku, however, does not require any special permissions
+- DynamicSystem API features (check if DSU is installed, reboot to DSU, discard..., everything directly from app)
 - Support built-in DSU installer ⁴ ⁵
 4. System mode: When running as system-app (Obtained by installing our Magisk module)
-- All features avaiable in Shizuku
+- All features available in Shizuku
 - Fixes for some common gsi/dsu-related SELinux denials
 - Custom gsid binary (can fix some installation errors in some devices ⁵ ⁶
 5. System/Root mode: When running as system-app with granted root permission (Obtained by installing our Magisk module and granting root permission)
@@ -70,7 +70,7 @@ DSU Sideloader support multiple operation modes, they will define how our app wi
 
 ¹ Requires READ_LOGS permission.
 <br>
-² Partital support on Android 10 and 11.
+² Partial support on Android 10 and 11.
 <br>
 ³ Android 13 requires "One-time log access".
 <br>
@@ -80,7 +80,7 @@ DSU Sideloader support multiple operation modes, they will define how our app wi
 <br>
 ⁶ Module including custom gsid binary is optional, changes made to AOSP gsid binary can be found [here](https://github.com/VegaBobo/DSU-Sideloader/tree/master/magisk-module/src/main/resources/aosp_patches).
 
-#### Recomendations
+#### Recommendations
 
 - For non-rooted devices, Shizuku is a pretty nice operation mode, it support most features with no hassle, however, you need to install and setup [Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) app in your device.
 - For rooted devices, Root operation mode is more than ok for most people.
@@ -92,10 +92,11 @@ DSU Sideloader support multiple operation modes, they will define how our app wi
 
 1. DSU installation finishes with no errors, but device doesn't boot into installed DSU, what should i do?
 - It is likely that AVB is preventing device from booting installed images, try flashing disabled vbmeta, check [this](https://developer.android.com/topic/generic-system-image#flash-gsi) for more info.
+- Also check security patch dates: if the GSI security patch is much older than your current ROM security patch, the device may refuse to boot it (anti-rollback) and return to the original system. Prefer a GSI with a similar or newer security patch.
 2. Why isn't possible to set a high userdata value?
 - The more storage you have free, the more you can use to be your userdata, some Android versions limit the maximum allowed for allocation (this limitation is 40%, and is not our app limitation, it is a thing from Android itself, you can use our custom gsid binary, which reduces this limitation to 20%, is possible to eliminate it, but no clue if there is some implications, so, i just decided to decrease it).
 3. Why "Unmount SD" option exists?
-- If available, DSU priorizes allocation in sdcard, but allocating in sdcard is not supported in some cases (it may depends on filesystem present on sd, and if the allocation in SD is allowed by OS itself), since allocating in SD may cause installation errors in some devices, that options is here to enforce allocation in device storage.
+- If available, DSU prioritizes allocation in sdcard, but allocating in sdcard is not supported in some cases (it may depends on filesystem present on sd, and if the allocation in SD is allowed by OS itself), since allocating in SD may cause installation errors in some devices, that options is here to enforce allocation in device storage.
 4. Why built-in installer requires root?
 - Because it uses Android's internal DynamicSystem API, which requires "MANAGE_DYNAMIC_SYSTEM", which is a signature protection level, the convenient way to circumvent it, is by using root. shell (2000) has "INSTALL_DYNAMIC_SYSTEM", which is able to call DSU system-app (this one has "MANAGE_DYNAMIC_SYSTEM") to install images.
 5. How about updates?
@@ -106,7 +107,7 @@ DSU Sideloader support multiple operation modes, they will define how our app wi
 ## About DSU
 DSU (Dynamic System Updates), is a feature introduced on Android 10, that let developers boot GSIs without touching current system partition, this is done by creating new partitions to hold a GSI and a separated userdata, to boot on them when desired.
 
-Unfortunelly, DSU depends on Dynamic Partitions (your device need to support, otherwise, won't work), and most GSIs requires unlocked bootloader to get them booting properly (since only OEM-Signed GSIs are allowed to boot on locked bootloader).
+Unfortunately, DSU depends on Dynamic Partitions (your device need to support, otherwise, won't work), and most GSIs requires unlocked bootloader to get them booting properly (since only OEM-Signed GSIs are allowed to boot on locked bootloader).
 
 GSIs can be installed via DSU without root access, using ADB, running some commands, you can read more about installation process here: https://developer.android.com/topic/dsu
 
@@ -116,7 +117,7 @@ After booting Dynamic System, you can try and test whatever you want, when you n
 
 When doing a long test, that may requires lots of reboots, this can be a pain, however, is possible to enable "sticky mode", that enforces dynamic system, instead of device's original system image, once tests are done, you can disable sticky mode and return to original system image.
 
-That is basically a quickly explanation about DSU, a amazing feature, like a "dual-boot" solution, limited, however, very safe (since no read-only partition will be modified, and if GSI does not boot, just a simple reboot will return you to the original device's system image).
+That is basically a quick explanation about DSU, a amazing feature, like a "dual-boot" solution, limited, however, very safe (since no read-only partition will be modified, and if GSI does not boot, just a simple reboot will return you to the original device's system image).
 
 You can read more about DSU here: https://source.android.com/devices/tech/ota/dynamic-system-updates
 
